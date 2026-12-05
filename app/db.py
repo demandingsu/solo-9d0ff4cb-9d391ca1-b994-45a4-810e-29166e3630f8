@@ -42,7 +42,9 @@ CREATE INDEX IF NOT EXISTS idx_notes_song ON notes(song_id, seq);
 CREATE TABLE IF NOT EXISTS runs (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     song_id       INTEGER NOT NULL REFERENCES songs(id) ON DELETE CASCADE,
-    status        TEXT NOT NULL,            -- ok | infeasible
+    status        TEXT NOT NULL,            -- ok | infeasible（重排）
+                                                -- alignment_ok | alignment_infeasible
+                                                -- | alignment_stale（对拍）
     request       TEXT NOT NULL,            -- JSON 快照
     result        TEXT NOT NULL,            -- JSON 结果
     created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
